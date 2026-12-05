@@ -10,7 +10,13 @@ useSeoMeta({
   twitterDescription: 'Answers to common questions about booking, payment and services.',
 })
 
-const faqs = [
+interface Faq {
+  question: string
+  answer: string
+  list?: string[]
+}
+
+const faqs: Faq[] = [
   {
     question: 'What areas do you operate in?',
     answer: 'We\'re based in Midrand and operate across all the cities in South Africa, with day tours further afield to destinations like Soweto, Sun City, Pilanesberg, the Cradle of Humankind and Kruger National Park.',
@@ -26,6 +32,10 @@ const faqs = [
   {
     question: 'What payment methods do you accept?',
     answer: 'We accept EFT and cash payments, and always aim to offer competitive, affordable rates.',
+  },
+  {
+    question: 'Do you require a deposit, and when is payment due?',
+    answer: 'During peak holiday periods (Easter, long weekends, and mid-December to mid-January), full payment is required 30 days prior to arrival. During the rest of the year, a 50% deposit is required 30 days prior to arrival, with credit card details held as surety for the booking.',
   },
   {
     question: 'What\'s included with my booking?',
@@ -50,6 +60,15 @@ const faqs = [
   {
     question: 'What if I need to change my booking?',
     answer: 'Get in touch with our team directly as soon as you can — we\'ll always do our best to accommodate changes to your booking.',
+  },
+  {
+    question: 'What is your cancellation policy?',
+    answer: 'The following cancellation fees apply to the full value of the booking:',
+    list: [
+      'Cancelled within 30 days prior to arrival — 25%',
+      'Cancelled 7 to 2 days prior to arrival — 50%',
+      'Cancelled less than 2 days prior to arrival, or a no-show — 100%',
+    ],
   },
 ]
 </script>
@@ -80,6 +99,9 @@ const faqs = [
             <p class="mt-3 text-sm leading-relaxed text-zero11-black/70">
               {{ faq.answer }}
             </p>
+            <ul v-if="faq.list" class="mt-3 list-disc space-y-1 pl-5 text-sm leading-relaxed text-zero11-black/70">
+              <li v-for="item in faq.list" :key="item">{{ item }}</li>
+            </ul>
           </details>
         </div>
       </div>
