@@ -16,6 +16,25 @@ const contactDetails = [
   { icon: MapPinIcon, label: 'Address', value: '9077 Ivory Park, Sisonke Street, Midrand, 1682', href: undefined },
   { icon: ClockIcon, label: 'Operating Cities', value: 'All the cities in South Africa', href: undefined },
 ]
+
+const paymentTerms = [
+  {
+    period: 'Peak holiday periods',
+    detail: 'Easter, long weekends, and mid-December to mid-January',
+    terms: 'Full payment is required 30 days before arrival.',
+  },
+  {
+    period: 'Rest of the year',
+    detail: 'All other travel dates',
+    terms: 'A 50% deposit is required 30 days before arrival, with credit card details held as surety for the booking.',
+  },
+]
+
+const cancellationFees = [
+  { window: 'Within 30 days of arrival', fee: '25%' },
+  { window: '7 to 2 days before arrival', fee: '50%' },
+  { window: 'Less than 2 days before, or a no-show', fee: '100%' },
+]
 </script>
 
 <template>
@@ -68,6 +87,47 @@ const contactDetails = [
               loading="lazy"
               referrerpolicy="no-referrer-when-downgrade"
             />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-zero11-red-50/30 py-16">
+      <div class="mx-auto max-w-5xl px-6">
+        <SectionHeading
+          eyebrow="Good to know before you book"
+          title="Booking, Payment &amp; Cancellation Policy"
+          subtitle="A quick summary of our deposit and cancellation terms, so there are no surprises when you book."
+        />
+        <div class="mt-12 grid gap-8 lg:grid-cols-2">
+          <div class="rounded-2xl border border-black/5 bg-white p-8">
+            <h3 class="font-heading text-lg font-bold text-zero11-black">Deposits &amp; payment</h3>
+            <ul class="mt-5 space-y-5">
+              <li v-for="term in paymentTerms" :key="term.period">
+                <p class="font-heading text-sm font-semibold text-zero11-red-600">{{ term.period }}</p>
+                <p class="text-xs text-zero11-black/50">{{ term.detail }}</p>
+                <p class="mt-1 text-sm leading-relaxed text-zero11-black/70">{{ term.terms }}</p>
+              </li>
+            </ul>
+          </div>
+
+          <div class="rounded-2xl border border-black/5 bg-white p-8">
+            <h3 class="font-heading text-lg font-bold text-zero11-black">Cancellation fees</h3>
+            <p class="mt-2 text-xs text-zero11-black/50">Charged on the full value of the booking.</p>
+            <table class="mt-5 w-full text-left text-sm">
+              <thead>
+                <tr class="border-b border-black/10 text-xs uppercase tracking-wide text-zero11-black/50">
+                  <th scope="col" class="pb-2 font-semibold">If you cancel</th>
+                  <th scope="col" class="pb-2 text-right font-semibold">Fee</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-black/5">
+                <tr v-for="row in cancellationFees" :key="row.window">
+                  <td class="py-3 pr-4 text-zero11-black/70">{{ row.window }}</td>
+                  <td class="py-3 text-right font-heading font-bold text-zero11-red-600">{{ row.fee }}</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
       </div>
